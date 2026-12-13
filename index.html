@@ -1,0 +1,44 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05060f"><title>Real Life · Porto Alegre</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="auth">
+  <h1>REAL LIFE</h1><p class="sub">Porto Alegre · missões que fazem alguém feliz</p>
+  <div class="tabs"><button class="on" data-t="in">Entrar</button><button data-t="up">Criar conta</button></div>
+  <input id="a-user" placeholder="Nome de usuário" autocapitalize="none" autocomplete="username" hidden>
+  <input id="a-mail" type="email" placeholder="E-mail" autocomplete="email">
+  <input id="a-pw" type="password" placeholder="Senha (mínimo 6 caracteres)" autocomplete="current-password">
+  <button class="btn" id="a-go">Entrar</button><p id="a-err"></p>
+</div>
+<main id="app" hidden>
+  <section class="view on" id="v-map">
+    <div id="map"></div>
+    <form id="sf"><input id="q" placeholder="Rua, bairro, CEP ou local" enterkeyhint="search"><button class="btn">Buscar</button></form>
+    <div id="res" hidden></div><div id="pc" hidden></div>
+    <button id="fab" data-a="new" aria-label="Nova missão">❤</button>
+  </section>
+  <section class="view" id="v-missions"><h2>Missões</h2>
+    <div class="chips"><button class="on" data-a="flt" data-id="in">Recebidas</button><button data-a="flt" data-id="out">Criadas</button><button data-a="flt" data-id="done">Concluídas</button><button data-a="flt" data-id="all">Histórico</button></div>
+    <div id="ml"></div></section>
+  <section class="view" id="v-friends"><h2>Amigos</h2>
+    <form id="uf"><input id="uq" placeholder="Buscar pelo nome de usuário" autocapitalize="none"><button class="btn">Buscar</button></form>
+    <div id="ur"></div><div id="fq"></div><div id="fl"></div></section>
+  <section class="view" id="v-notifs"><h2>Alertas</h2><div id="nl"></div></section>
+  <section class="view" id="v-me"><div id="me"></div></section>
+</main>
+<nav hidden>
+  <button class="on" data-a="go" data-id="map">🗺<br>Mapa</button>
+  <button data-a="go" data-id="missions">🎯<br>Missões</button>
+  <button data-a="go" data-id="friends">👥<br>Amigos<b class="bd" id="b-f"></b></button>
+  <button data-a="go" data-id="notifs">🔔<br>Alertas<b class="bd" id="b-n"></b></button>
+  <button data-a="go" data-id="me">😎<br>Perfil</button>
+</nav>
+<div id="toast"></div><div id="snack"></div>
+<div id="sh" hidden><div class="bk" data-a="close"></div><div class="sp" id="sp"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
